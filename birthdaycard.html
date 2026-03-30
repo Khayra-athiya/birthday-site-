@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday Wish Card</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #fff8f0, #ffe4e1);
+    }
+    .card {
+      border: 3px solid #ff69b4;
+      border-radius: 15px;
+      padding: 25px;
+      width: 380px;
+      margin: 50px auto;
+      background-color: #fff;
+      box-shadow: 0 0 15px rgba(255,105,180,0.5);
+    }
+    h2 {
+      color: #ff1493;
+    }
+    .wish-box {
+      margin-top: 20px;
+    }
+    textarea {
+      width: 90%;
+      height: 100px;
+      border-radius: 10px;
+      border: 2px solid #ff69b4;
+      padding: 10px;
+      font-family: Arial, sans-serif;
+    }
+    button {
+      margin: 8px;
+      padding: 10px 18px;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #ff1493;
+    }
+    .message {
+      margin-top: 15px;
+      color: green;
+      font-weight: bold;
+    }
+    .note {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #555;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🎂 Happy Birthday 🎂</h2>
+    <p>Kalau harapan dicatat, bisa terkabul.  
+       Jadi tulis 3 harapanmu di tahun ini yang mau kamu capai ✨</p>
+    <div class="wish-box">
+      <textarea id="wish" placeholder="Tulis 3 harapanmu di sini..."></textarea><br>
+      <button onclick="saveWish()">Save Wish</button>
+      <button onclick="showWish()">Show My Wish</button>
+      <div id="message" class="message"></div>
+      <div class="note">Catatan: Pesan ini tidak bisa dilihat oleh pembuat kartu, jadi jangan khawatir 💖</div>
+    </div>
+  </div>
+
+  <script>
+    // Simpan wish di localStorage (browser penerima)
+    function saveWish() {
+      let wish = document.getElementById("wish").value;
+      localStorage.setItem("mySecretWish", wish);
+      document.getElementById("message").innerText = "Wish saved! 🎉";
+      document.getElementById("wish").value = "";
+    }
+
+    // Tampilkan wish hanya untuk penerima
+    function showWish() {
+      let wish = localStorage.getItem("mySecretWish");
+      if (wish) {
+        document.getElementById("message").innerText = "Your wish: " + wish;
+      } else {
+        document.getElementById("message").innerText = "No wish saved yet.";
+      }
+    }
+  </script>
+</body>
+</html>
